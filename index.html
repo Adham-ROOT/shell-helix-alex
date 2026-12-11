@@ -1,0 +1,1816 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مركز shell helix - تغيير زيت السيارات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+        
+            --shell-yellow: #FBCE07;
+            --shell-red: #DD1D21;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #DD1D21 0%, #b91c1c 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--shell-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--shell-red);
+            font-size: 1.5rem;
+            object-fit: contain;
+
+        }
+
+        .logo-img-main {
+            width: 120px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .logo-img-shell {
+            width: 45px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .logo-text span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--shell-yellow);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(251, 206, 7, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text h2 span {
+            color: var(--shell-yellow);
+            position: relative;
+        }
+
+        .hero-text h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--shell-yellow);
+            border-radius: 2px;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: #ccc;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--shell-yellow);
+            color: var(--dark);
+            box-shadow: 0 4px 15px rgba(251, 206, 7, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(251, 206, 7, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .oil-bottle {
+            width: 400px;
+            height: auto;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(251, 206, 7, 0.4));
+                    mix-blend-mode: multiply;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-color: var(--shell-yellow);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--shell-yellow), #f0c000);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            overflow: hidden;
+        }
+
+        .service-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .gallery-item-caption {
+            padding: 1.5rem;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: 0;
+            background: #000;
+        }
+
+        .video-container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Why Us Section */
+        .why-us {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--shell-yellow);
+            line-height: 1;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .feature-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .feature-text p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .why-us-image {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .why-us-image img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+        }
+
+        .products .section-title h2 {
+            color: white;
+        }
+
+        .products .section-title p {
+            color: #aaa;
+        }
+
+        .products-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.05);
+        }
+
+        /* Discount Badge */
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            animation: pulse-badge 2s ease-in-out infinite;
+        }
+
+        .discount-badge::before {
+            content: 'خصم ';
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Product Badge (الأكثر مبيعاً) */
+        .product-badge {
+    display: inline-block;
+    background: var(--shell-red);
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    align-self: center;
+}
+
+    /* product Image */
+        .product-image {
+            width: 180px;
+            height: 220px;
+            margin: 0 auto 1.5rem;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        display: block;
+        }
+
+      /* Product Title */  
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--shell-yellow);
+        }
+
+        /* Subtitle */
+        .product-card .subtitle {
+            color: #aaa;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Price Section */
+        .price-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+        }
+
+        /* Old Price with strikethrough */
+        .old-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+            text-decoration-color: #ef4444;
+            text-decoration-thickness: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .new-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--shell-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .new-price .currency {
+            font-size: 1rem;
+            color: #aaa;
+            font-weight: 600;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--shell-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        price .currency {
+            font-size: 1rem;
+            color: #aaa;
+            font-weight: 600;
+        }
+
+        /* Regular Price (for items without discount) */
+.price-section .price {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--shell-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    direction: rtl;
+}
+
+.price-section .price span {
+    font-size: 1rem;
+    color: #aaa;
+    font-weight: 600;
+}
+
+/* When there's no old price, center the new price vertically in the price section */
+.price-section:only-child .new-price,
+.price-section:not(:has(.old-price)) .new-price {
+    margin: 0.5rem 0;
+}
+
+        .savings {
+            display: inline-block;
+            background: var(--discount-green);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .product-features {
+            list-style: none;
+            text-align: right;
+            margin: 1.5rem 0;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            color: var(--shell-yellow);
+            margin-left: 0.5rem;
+            font-weight: bold;
+        }
+
+        .product-features li:last-child {
+    border-bottom: none;
+}
+
+        /* Order Button */
+        .order-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--shell-yellow), #f0c000);
+            color: var(--dark);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .order-btn:hover,
+        .btn.btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(251, 206, 7, 0.4);
+        }
+
+        /* Fade-in animation */
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+    }
+
+    .product-card {
+        padding: 1.5rem;
+    }
+
+    .products .section-title h2 {
+        font-size: 2rem;
+    }
+}
+
+        /* Coolants Section */
+        .coolants {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+
+        .coolants .section-title h2 {
+            color: var(--dark);
+        }
+
+        .coolants .section-title p {
+            color: #666;
+        }
+
+        .coolants-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .coolant-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .coolant-card:hover {
+            transform: scale(1.03);
+        }
+
+        .coolant-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background: var(--light);
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--shell-yellow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item-text h4 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item-text p {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--dark);
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-placeholder h4 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .map-placeholder p {
+            color: #666;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: var(--shell-yellow);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .map-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(251, 206, 7, 0.3);
+        }
+
+        /* Payment Methods Section */
+        .payment-section {
+            padding: 3rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .payment-section h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+        }
+
+        .payment-image {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--shell-yellow);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--shell-yellow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--shell-yellow);
+            color: var(--dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+        }
+
+        .disclaimer {
+            background: rgba(221, 29, 33, 0.1);
+            border: 1px solid var(--shell-red);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #ccc;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            text-decoration: none;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .oil-bottle {
+                width: 200px;
+            }
+
+            .logo-img-main {
+                width: 80px;
+            }
+
+            .coolants-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    
+        /* BASE RESPONSIVE FIXES */
+        img { max-width: 100%; height: auto; }
+
+        /* Menu Toggle Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            border: none;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* TABLETS (max-width: 992px) */
+        @media (max-width: 992px) {
+            .hero-text h2 { font-size: 2.2rem; }
+            .hero-content { gap: 2rem; }
+            .oil-bottle { width: 280px; }
+            .section-title h2 { font-size: 1.8rem; }
+            .contact-content { gap: 2rem; }
+            .products-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        }
+
+        /* MOBILE DEVICES (max-width: 768px) */
+        @media (max-width: 768px) {
+            html { font-size: 15px; }
+
+            /* Header */
+            .header { padding: 0.6rem 0; }
+            .header-content { padding: 0 1rem; flex-wrap: wrap; }
+            .menu-toggle { display: flex !important; }
+            .logo { gap: 0.5rem; }
+            .logo-icon { width: 38px; height: 38px; font-size: 1.1rem; }
+            .logo-img-shell { width: 32px; }
+            .logo-text h1 { font-size: 1.1rem; }
+            .logo-text span { font-size: 0.7rem; }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: linear-gradient(135deg, #DD1D21 0%, #b91c1c 100%);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                border-radius: 0 0 15px 15px;
+                z-index: 999;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links li { width: 100%; text-align: center; }
+            .nav-links a { display: block; padding: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1rem; }
+            .nav-links li:last-child a { border-bottom: none; }
+
+            /* Hero */
+            .hero { margin-top: 60px; padding: 2rem 0; min-height: auto; }
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: 2rem; padding: 0 1rem; }
+            .hero-text h2 { font-size: 1.8rem; }
+            .hero-text p { font-size: 1rem; margin-bottom: 1.5rem; }
+            .hero-buttons { justify-content: center; }
+            .btn { padding: 0.8rem 1.5rem; font-size: 0.95rem; }
+            .oil-bottle { width: 220px; }
+
+            /* Sections */
+            .services, .gallery, .why-us, .products, .coolants, .contact, .payment-section { padding: 2.5rem 0; }
+            .section-title { margin-bottom: 1.8rem; }
+            .section-title h2 { font-size: 1.6rem; }
+            .section-title p { font-size: 0.9rem; }
+
+            /* Services */
+            .services-grid { grid-template-columns: 1fr; padding: 0 1rem; gap: 1rem; }
+            .service-card { padding: 1.5rem; }
+            .service-icon { width: 60px; height: 60px; font-size: 1.5rem; }
+
+            /* Gallery */
+            .gallery-grid { grid-template-columns: 1fr; padding: 0 1rem; gap: 1rem; }
+            .gallery-item img { height: 200px; }
+
+            /* Features */
+            .features { grid-template-columns: 1fr; padding: 0 1rem; gap: 1.5rem; }
+            .feature-number { font-size: 2rem; }
+            .why-us-image img { max-width: 250px; }
+
+            /* Products */
+            .products-grid { grid-template-columns: 1fr; padding: 0 1rem; gap: 1rem; }
+            .product-card { padding: 1.2rem; }
+            .product-image { width: 130px; height: 160px; }
+            .product-card h3 { font-size: 1.2rem; }
+            .new-price, .price { font-size: 1.6rem; }
+            .old-price { font-size: 1rem; }
+
+            /* Coolants */
+            .coolants-grid { grid-template-columns: 1fr; padding: 0 1rem; gap: 1rem; }
+            .coolant-card img { height: 200px; }
+
+            /* Contact */
+            .contact-content { grid-template-columns: 1fr; padding: 0 1rem; gap: 2rem; }
+            .contact-info h3 { font-size: 1.5rem; text-align: center; }
+            .map-container { min-height: 280px; }
+
+            /* Payment */
+            .payment-section h3 { font-size: 1.3rem; }
+            .payment-image { width: 95%; }
+
+            /* Footer */
+            .footer-content { grid-template-columns: 1fr; text-align: center; padding: 0 1rem; gap: 1.5rem; }
+            .social-links { justify-content: center; }
+            .footer-bottom { font-size: 0.8rem; }
+
+            /* WhatsApp */
+            .whatsapp-float { width: 50px; height: 50px; font-size: 1.5rem; bottom: 15px; left: 15px; }
+        }
+
+        /* SMALL MOBILE (max-width: 480px) */
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+            .hero-text h2 { font-size: 1.5rem; }
+            .hero-text p { font-size: 0.9rem; }
+            .btn { padding: 0.7rem 1.2rem; font-size: 0.9rem; width: 100%; justify-content: center; }
+            .hero-buttons { flex-direction: column; width: 100%; gap: 0.8rem; }
+            .oil-bottle { width: 180px; }
+            .section-title h2 { font-size: 1.4rem; }
+            .product-image { width: 110px; height: 140px; }
+            .new-price, .price { font-size: 1.4rem; }
+            .discount-badge { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
+            .contact-item { padding: 0.8rem; }
+            .contact-item-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+        }
+
+        /* VERY SMALL (max-width: 360px) */
+        @media (max-width: 360px) {
+            .logo-text h1 { font-size: 0.95rem; }
+            .hero-text h2 { font-size: 1.3rem; }
+            .oil-bottle { width: 150px; }
+        }
+</style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <img src="assets/photos/shell_logo.png" alt="Shell Logo" class="logo-img-shell">
+            <div class="logo-text">
+               <h1>Auto Oil service</h1>
+               <span>مركز معتمد - زيوت شل</span>
+            </div>
+                        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#products">المنتجات</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+    <div class="header-content">
+            <div class="logo">
+                <img src="assets/photos/auto_oil_service.png" alt="Auto Oil Service Logo" class="logo-img-main">
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <h2>حماية <span>ممتازة</span><br>للمحرك الخاص بك</h2>
+                <p>فضل زيوت المحركات في مصر مع ضمان الجودة والأصالة. نقدم خدمة تغيير الزيت في مركزنا المعتمد بأحدث المعدات.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">احجز موعدك الآن</a>
+                    <a href="tel:01288572570" class="btn btn-secondary">📞 اتصل بنا</a>
+                </div>
+            </div>
+            <div class="hero-visual fade-in">
+                <img src="assets/photos/shell_hellx_ultra.png" alt="Shell Helix Ultra" class="oil-bottle">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-title fade-in">
+            <h2>خدماتنا</h2>
+            <p>نقدم مجموعة متكاملة من خدمات العناية بالسيارات</p>
+        </div>        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🛢️</div>
+                <h3>تغيير الزيت</h3>
+                <p>تغيير زيت المحرك باستخدام أحدث المعدات مع فلتر أصلي وضمان الجودة</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🚗</div>
+                <h3>غسيل داخلي وخارجي</h3>
+                <p>غسيل احترافي بالبخار، تنظيف مقاعد، تلميع خارجي بالكامل</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔧</div>
+                <h3>فحص شامل</h3>
+                <p>فحص دوري شامل للمحرك والفرامل والتعليق والإطارات</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🏍️</div>
+                <h3>خدمات منزلية</h3>
+                <p>خدمة تغيير الزيت في مكانك بدون أي تكلفة إضافية</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="section-title fade-in">
+            <h2>معرض الصور</h2>
+            <p>شاهد مركزنا وخدماتنا</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="assets/photos/shell_shop.jpg" alt="Auto Oil Service Center">
+                <div class="gallery-item-caption">مركز Auto Oil Service</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="assets/photos/extracted_1.png" alt="Oil Change Service">
+                <div class="gallery-item-caption">خدمة تغيير الزيت</div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="assets/photos/extracted_2.png" alt="Professional Mechanic">
+                <div class="gallery-item-caption">فريق عمل محترف</div> 
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="video-container">
+            <video controls autoplay muted loop playsinline>
+                <source src="assets/videos/video.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+            <audio id="video-audio" src="assets/videos/video.mp4" preload="auto"></audio>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us">
+        <div class="section-title fade-in">
+            <h2>لماذا تختارنا؟</h2>
+            <p>نحن مركز معتمد من شل مصر</p>
+        </div>
+        <div class="features">
+            <div class="feature fade-in">
+                <div class="feature-number">01</div>
+                <div class="feature-text">
+                    <h3>زيوت أصلية 100%</h3>
+                    <p>جميع منتجاتنا معتمدة من شل العالمية مع ضمان ضد التقليد</p>
+                </div>
+            </div>
+            <div class="feature fade-in">
+                <div class="feature-number">02</div>
+                <div class="feature-text">
+                    <h3>فنيين محترفين</h3>
+                    <p>فريق متخصص مدرب على أحدث تقنيات صيانة المحركات</p>
+                </div>
+            </div>
+            <div class="feature fade-in">
+                <div class="feature-number">03</div>
+                <div class="feature-text">
+                    <h3>أسعار تنافسية</h3>
+                    <p>أفضل الأسعار في الإسكندرية مع عروض مستمرة طوال العام</p>
+                </div>
+            </div>
+            <div class="feature fade-in">
+                <div class="feature-number">04</div>
+                <div class="feature-text">
+                    <h3>ضمان شامل</h3>
+                    <p>ضمان على الزيت والفلتر والخدمة لمدة 10,000 كم</p>
+                </div>
+            </div>            
+        </div>
+        <div class="why-us-image fade-in">
+            <img src="assets/photos/extracted_3.png" alt="Shell Professional">
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-title">
+            <h2>عروضنا المميزة</h2>
+            <p>خصومات حصرية على زيوت Shell Helix الأصلية</p>
+        </div>
+        <div class="products-grid">
+
+            <!-- Product 1: Helix Ultra -->
+            <div class="product-card">
+                <div class="discount-badge">6%</div>
+                <span class="product-badge">الأكثر مبيعاً</span>
+                <img src="assets/photos/extracted_4.png" alt="Helix Ultra" class="product-image">
+                <h3>Shell Helix Ultra 5L</h3>
+                <p class="subtitle">تقنية PurePlus المتطورة</p>
+
+                <div class="price-section">
+                    <div class="old-price">السعر قبل: 3,275 ج.م</div>
+                    <div class="new-price">
+                        3,100 <span class="currency">ج.م</span>
+                </div>
+            </div>
+
+                <ul class="product-features">
+                    <li>حماية فائقة للمحرك</li>
+                    <li>تنظيف مستمر</li>
+                    <li>توفير في الوقود</li>
+                    <li>مناسب للسيارات الحديثة</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- product 2:Helix city -->
+            <div class="product-card">
+                <div class="discount-badge">7%</div>
+                <img src="assets/photos/extracted_5.png" alt="Helix Extra" class="product-image">
+                <h3>Shell Helix Extra City</h3>
+                <p class="subtitle">أداء ممتاز بسعر مميز</p>
+
+                <div class="price-section">
+                    <div class="old-price">السعر قبل: 1,875 ج.م</div>
+                    <div class="new-price">
+                        1,750 <span class="currency">ج.م</span>
+                </div>
+            </div>
+
+            <ul class="product-features">
+                    <li>حماية متقدمة</li>
+                    <li>تقليل الاحتكاك</li>
+                    <li>إطالة عمر المحرك</li>
+                    <li>مناسب للسيارات الحديثة</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 2: Helix Hx5 plus 5L-->
+            <div class="product-card">
+                <div class="discount-badge">0%</div>
+                <img src="assets/photos/extracted_6.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Helix Hx5 Plus 5L</h3>
+                <p class="subtitle">حماية المحرك بأعلى معايير الأداء</p>
+
+                <div class="price-section">
+                  <div class="old-price">السعر قبل: 1,630 ج.م</div>
+                  <div class="new-price">
+                    1,550<span class="currency">ج.م</span>
+                  </div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>حماية المحرك من التآكل</li>
+                    <li>تحسين استهلاك الوقود والميل</li>
+                    <li>تنظيف الفلاتر والحفاظ على البنزين </li>
+                    <li>ضمان 50 ألف كيلومتر لعملائنا</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 3: Helix HX5 -->
+            <div class="product-card">
+                <div class="discount-badge">10%</div>
+                <img src="assets/photos/extracted_7.png" alt="Helix HX5" class="product-image">
+                <h3>Shell Helix HX5 4L</h3>
+                <p class="subtitle">الحماية الأساسية</p>
+
+                <div class="price-section">
+                    <div class="old-price">السعر قبل: 1,375 ج.م</div>
+                    <div class="new-price">
+                        1,250 <span class="currency">ج.م</span>
+                    </div>
+                </div>
+
+                <ul class="product-features">
+                    <li>حماية يومية موثوقة</li>
+                    <li>مناسب للسيارات القديمة</li>
+                    <li>سعر اقتصادي</li>
+                    <li>جودة مضمونة</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 4: Helix HX3 4L -->
+            <div class="product-card">
+                <img src="assets/photos/extracted_8.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Helix Hx3 4L</h3>
+                <p class="subtitle">حماية موثوقة للمحركات القديمة</p>
+
+                <div class="price-section">
+                  <div class="price">825<span>ج.م</span></div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>حماية فعالة ضد الرواسب</li>
+                    <li>تقنية Active Cleansing</li>
+                    <li>مناسب للسيارات القديمة</li>
+                    <li>أداء موثوق يومياً</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 5: Helix Hx3 SEA-50 4L-->
+            <div class="product-card">
+                <img src="assets/photos/extracted_9.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Helix Hx3 SAE-50 4L</h3>
+                <p class="subtitle">مثالي لسيارات الدفع الرباعي والمحركات الكبيرة والشاحنات</p>
+
+                <div class="price-section">
+                  <div class="price">825<span>ج.م</span></div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>حماية فائقة</li>
+                    <li>مناسب للحرارة العالية</li>
+                    <li>تدوير الزيت ممتاز</li>
+                    <li>عمر تشغيلي طويل</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 6: Rimula R3 20W-50 5L-->
+            <div class="product-card">
+                <div class="discount-badge">0%</div>
+                <img src="assets/photos/extracted_10.png" alt="Helix HX3" class="product-image">
+                <h3>Rimula R3 20W-50 5L</h3>
+                <p class="subtitle">متخصص لسيارات النقل الثقيل والحافلات والديزل</p>
+
+                <div class="price-section">
+                  <div class="old-price">السعر قبل: 1,310</div>
+                  <div class="new-price">
+                   1,250 <span class="currency">ج.م</span>
+                  </div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>متانة للمحرك</li>
+                    <li>مناسب للوقود الديزل</li>
+                    <li>مقاومة للاحتراب</li>
+                    <li>توفير الوقود عالي</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 7: Rimula R4 15W-40-5L -->
+            <div class="product-card">
+                <div class="discount-badge">0%</div>
+                <img src="assets/photos/extracted_11.png" alt="Helix HX3" class="product-image">
+                <h3>Rimula R4 15W-40 5L</h3>
+                <p class="subtitle">زيت أداء عالٍ للأحمال الشاقة والحرارة الكبيرة في المحركات</p>
+
+                <div class="price-section">
+                  <div class="old-price">السعر قبل: 1,430</div>
+                  <div class="new-price">
+                   1,350 <span class="currency">ج.م</span>
+                  </div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>متانة</li>
+                    <li>ناسب لاهتيان الحرارة العالية</li>
+                    <li>حماية كاملة</li>
+                    <li>عمر خدمة طويل</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 8: Helix Hx3 20W-50 1L-->
+            <div class="product-card">
+                <img src="assets/photos/extracted_12.png" alt="Helix HX3" class="product-image">
+                <h3>Helix HX3 20W-50 1L</h3>
+                <p class="subtitle">لحماية محركات السيارات والأدوات الصغيرة ذات الأداء العالي</p>
+
+                <div class="price-section">
+                  <div class="price">230<span>ج.م</span></div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>حماية ممتدة</li>
+                    <li>تقليل استهلاك الوقود</li>
+                    <li>محمي ضد التآكل</li>
+                    <li>مناسب لحرارة المحرك العالية</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 9: Helix Hx3 SAE-50 1L-->
+            <div class="product-card">
+                <img src="assets/photos/extracted_13.png" alt="Helix HX3" class="product-image">
+                <h3>Helix Hx3 SAE-50 1L</h3>
+                <p class="subtitle">ثالي لسيارات الدفع الرباعي والمحركات الكبيرة والشاحنات</p>
+
+                <div class="price-section">
+                  <div class="price">350<span>ج.م</span></div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>مقاومة الحرارة</li>
+                    <li>مناسب للحرارة العالية</li>
+                    <li>تقليل الاحتكاك</li>
+                    <li>عمر تشغيلي طويل</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 10: Helix Hx5 1L-->
+            <div class="product-card">
+                <img src="assets/photos/extracted_14.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Helix Hx5 1L</h3>
+                <p class="subtitle">زيت عالي الأداء لسيارات السيارات الحديثة والأداء العالي والوقود الجديد</p>
+
+                <div class="price-section">
+                  <div class="price">350<span>ج.م</span></div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>تقليل استهلاك الوقود</li>
+                    <li>جودة عالية</li>
+                    <li>حماية فائقة</li>
+                    <li>حماية المحرك من التآكل</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 11: Advance Gray -->
+            <div class="product-card">
+                <div class="discount-badge">0%</div>
+                <img src="assets/photos/extracted_15.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Advance 4T 1L</h3>
+                <p class="subtitle">تكنولوجيا شيل المتقدمة - لحماية عمر المحرك وطوله</p>
+
+                <div class="price-section">
+                  <div class="old-price">السعر قبل: 470 ج.م</div>
+                  <div class="new-price">
+                         370 <span class="currency">ج.م</span>
+                  </div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>حماية خاصة للمحركات الحديثة ذات الاحتراق الداخلي العالي</li>
+                    <li>يقلل من الترسبات والاحتكاك في المرونة والمحرك بدقة عالية</li>
+                    <li>يحافظ على المحرك نظيفاً لمدة تزيد عن 50,000 كم محققة (نظريًا)</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+            
+            <!-- Product 12: Advance blue -->
+            <div class="product-card">
+                <div class="discount-badge">0%</div>
+                <img src="assets/photos/extracted_16.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Advance 4T 1L</h3>
+                <p class="subtitle">حماية عالية الجودة للمحرك في جميع الظروف القاسية</p>
+
+                <div class="price-section">
+                  <div class="old-price">السعر قبل: 420 ج.م</div>
+                  <div class="new-price">
+                    320 <span class="currency">ج.م</span>
+                  </div>
+                </div>
+                
+                <ul class="product-features">
+                    <li>لزوجة مثالية للحماية من الحرارة العالية</li>
+                    <li>حماية المحرك في جميع ظروف القيادة والوقت القاسي</li>
+                    <li>يقلل الاحتكاك لزيادة استهلاك الوقود وراحة المحرك</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+            <!-- Product 13: Advance Red -->
+            <div class="product-card">
+                <img src="assets/photos/extracted_17.png" alt="Helix HX3" class="product-image">
+                <h3>Shell Advance 4T 1L</h3>
+                <p class="subtitle">الفرق الوحيد هو الأفضل... لأداء أعلى وراحة أكبر للمحرك</p>
+
+                <div class="price-section">
+                  <div class="price">220<span>ج.م</span></div>
+                </div>
+
+                <ul class="product-features">
+                    <li>زيت عالي الكثافة خاص بالمحركات الرياضية والمواسك</li>
+                    <li>تدفق أفضل للطاقة والحرارة عالية الأداء</li>
+                    <li>حماية فائقة عند السرعات العالية والضغوط الثقيلة جداً على المحرك</li>
+                    <li>متوافق مع محركات 4 أسطوانات بأداء عالي (High Torque)</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">اطلب الآن</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Coolants Section -->
+    <section class="coolants">
+        <div class="section-title fade-in">
+            <h2>سائل التبريد</h2>
+            <p>حماية إضافية لمحرك سيارتك</p>
+        </div>
+        <div class="coolants-grid">
+            <div class="coolant-card fade-in">
+                <img src="assets/photos/extracted_18.jpg" alt="Shell Coolant Essential">
+            </div>
+            <div class="coolant-card fade-in">
+                <img src="assets/photos/extracted_19.png" alt="Shell Premium Coolants">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-title fade-in">
+            <h2>تواصل معنا</h2>
+            <p>زورنا في حي السيوف أو اتصل بنا</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info fade-in">
+                <h3>معلومات التواصل</h3>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📍</div>
+                    <div class="contact-item-text">
+                        <h4>العنوان</h4>
+                        <p>السيوف شماعة- امام رنين- بجانب اوكزيون ماركت</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📞</div>
+                    <div class="contact-item-text">
+                        <h4>الهاتف</h4>
+                        <p>01288572570 / 01212507173</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">🕐</div>
+                    <div class="contact-item-text">
+                        <h4>مواعيد العمل</h4>
+                        <p>يومياً من 10:00 ص حتي 2:00 ص</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📱</div>
+                    <div class="contact-item-text">
+                        <h4>واتساب</h4>
+                        <p>01288572570</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">✉️</div>
+                    <div class="contact-item-text">
+                        <h4>البريد الالكتروني</h4>
+                        <p>shellhelix.auto@gmail.com</p>
+                    </div>
+                </div>
+             </div>
+
+             <div class="map-container fade-in" style="position: relative; padding: 0; overflow: hidden;">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3418.0!2d29.9894!3d31.2460!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1461f966fab51a45%3A0x6627bbddd7d9b5f9!2sShell%20Authorized%20Retailer%20-%20Auto%20Oil!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" 
+        width="100%" 
+        height="100%" 
+        style="border:0; border-radius: 20px; min-height: 400px; display: block;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <a href="https://www.google.com/maps/place/Shell+Authorized+Retailer+-+Auto+Oil/@31.2459186,29.9894781,15z/data=!4m6!3m5!1s0x1461f966fab51a45:0x6627bbddd7d9b5f9!8m2!3d31.2460377!4d29.9894139!16s%2Fg%2F11ghds0qpp?entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; text-decoration: none; opacity: 0;">
+        افتح في Google Maps
+    </a>
+</div>
+    </section>
+
+    <!-- Payment Methods Section -->
+    <section class="payment-section">
+        <h3>طرق الدفع المتاحة</h3>
+        <img src="assets/photos/extracted_20.png" alt="Payment Methods - Instapay and Cash on Delivery" class="payment-image">
+
+    <img src="assets/photos/extracted_21.png" alt="Payment Methods - vodafone cash" class="payment-image">
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>مركز شل هيليكس</h3>
+                <p>مركز معتمد من شل مصر لتغيير زيت السيارات. نقدم أفضل الخدمات بأعلى معايير الجودة العالمية.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📸</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <p><a href="#services">خدماتنا</a></p>
+                <p><a href="#products">المنتجات</a></p>
+                <p><a href="#contact">الموقع</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <p>📍 السيوف، الإسكندرية</p>
+                <p>📞 01288572570</p>
+                <p>✉️ https://shell.shop.eg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 مركز شل هيليكس السيوف. جميع الحقوق محفوظة. | معتمد من شل مصر</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/201288572570" class="whatsapp-float" target="_blank" title="تواصل معنا على واتساب">
+        💬
+    </a>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+    <!-- Video-Audio Sync Script -->
+    <script>
+        (function() {
+            const video = document.querySelector('.video-section video');
+            const audio = document.getElementById('video-audio');
+
+            if (!video || !audio) return;
+
+            // Sync audio with video
+            function syncAudio() {
+                if (Math.abs(video.currentTime - audio.currentTime) > 0.3) {
+                    audio.currentTime = video.currentTime;
+                }
+            }
+
+            video.addEventListener('play', () => {
+                syncAudio();
+                audio.play().catch(() => {});
+            });
+
+            video.addEventListener('pause', () => {
+                audio.pause();
+            });
+
+            video.addEventListener('seeking', () => {
+                audio.currentTime = video.currentTime;
+            });
+
+            video.addEventListener('timeupdate', () => {
+                syncAudio();
+            });
+
+            // IntersectionObserver to pause/play video and audio together
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (video.paused) {
+                            video.play().catch(() => {});
+                            audio.play().catch(() => {});
+                        }
+                    } else {
+                        video.pause();
+                        audio.pause();
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            videoObserver.observe(video);
+        })();
+    </script>
+
+</body>
+</html>  
