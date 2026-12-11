@@ -1,0 +1,20 @@
+{
+  "name": "Shell Helix - Auto Oil Service",
+  "short_name": "Auto Oil",
+  "start_url": "/shell-helix-alex/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fbce07",
+  "icons": [
+    {
+      "src": "assets/photos/shell_logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/photos/shell_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
