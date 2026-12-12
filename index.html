@@ -1891,9 +1891,7 @@
             videoObserver.observe(video);
         })();
     </script>
-
 <script>
-  // تسجيل الـ Service Worker عشان نافذة التثبيت تشتغل
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
   }
@@ -1901,36 +1899,61 @@
   let deferredPrompt;
   const installBtn = document.getElementById('installAppBtn');
 
-  // التقاط حدث التثبيت الرسمي من المتصفح
+  // دالة لتحويل شكل الزرار لما التطبيق يكون متثبت
+  function setInstalledState() {
+    installBtn.innerHTML = '✅ التطبيق مثبت على جهازك';
+    installBtn.style.backgroundColor = '#28a745';
+    installBtn.style.color = '#ffffff';
+    installBtn.style.pointerEvents = 'none';
+  }
+
+  // 1. لو العميل فاتح من جوه التطبيق نفسه أو مثبته قبل كده
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || localStorage.getItem('appInstalled') === 'true') {
+    setInstalledState();
+  }
+
+  // 2. التقاط نافذة التثبيت التلقائية من المتصفح
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
+    // لو كان متسجل إنه متثبت والعميل مسحه، رجّع الزرار تاني
+    localStorage.removeItem('appInstalled');
+    installBtn.innerHTML = '📱 تثبيت التطبيق على هاتفك';
+    installBtn.style.backgroundColor = '#fbce07';
+    installBtn.style.color = '#1a1a1a';
+    installBtn.style.pointerEvents = 'auto';
   });
 
+  // 3. لما العميل يخلص التثبيت بنجاح، غيّر الزرار فورًا
+  window.addEventListener('appinstalled', () => {
+    localStorage.setItem('appInstalled', 'true');
+    setInstalledState();
+    deferredPrompt = null;
+  });
+
+  // 4. لما العميل يضغط على الزرار
   installBtn.addEventListener('click', async (e) => {
-    // 1. لو المتصفح بيدعم التثبيت المباشر (Chrome / Edge على أندرويد أو كمبيوتر)
+    e.preventDefault();
+
     if (deferredPrompt) {
-      e.preventDefault();
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        localStorage.setItem('appInstalled', 'true');
+        setInstalledState();
+      }
       deferredPrompt = null;
       return;
     }
 
-    // 2. لو الزبون فاتح من آيفون (iOS)
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     if (isIOS) {
-      e.preventDefault();
       alert('لتثبيت التطبيق على iPhone:\n1. اضغط على علامة المشاركة (⬆️) بالأسفل.\n2. اختر "إضافة إلى الصفحة الرئيسية" (Add to Home Screen).');
-      return;
+    } else {
+      alert('لتثبيت التطبيق:\nاضغط على قائمة المتصفح (⋮ أو ⋯) بالأسفل أو الأعلى، ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
     }
-
-          // 3. لو فاتح من متصفح فيسبوك أو متصفح مش بيدعم التثبيت التلقائي
-    e.preventDefault();
-    alert('لتثبيت التطبيق:\nاضغط على قائمة المتصفح (⋮ أو ⋯) بالأسفل أو الأعلى، ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".');
-
   });
 </script>
-        
+
     </body>
 </html>  
