@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -1133,9 +1133,76 @@
             .hero-text h2 { font-size: 1.3rem; }
             .oil-bottle { width: 150px; }
         }
+
+        /* تنسيق قسم تحميل التطبيق */
+#app {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+  color: #ffffff;
+  border-top: 4px solid #fbce07;
+  border-bottom: 4px solid #dd1d21;
+  margin: 40px 0;
+  scroll-margin-top: 100px;
+}
+
+#app h3 {
+  font-size: 2rem;
+  color: #fbce07;
+  margin-bottom: 10px;
+}
+
+#app p {
+  font-size: 1.1rem;
+  color: #e0e0e0;
+  margin-bottom: 25px;
+}
+
+.app-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.app-links .btn {
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-links .btn-primary {
+  background-color: #fbce07;
+  color: #1a1a1a;
+  box-shadow: 0 4px 12px rgba(251, 206, 7, 0.3);
+}
+
+.app-links .btn-primary:hover {
+  background-color: #ffe047;
+  transform: translateY(-2px);
+}
+
+.app-links .btn-secondary {
+  background-color: #dd1d21;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(221, 29, 33, 0.3);
+}
+
+.app-links .btn-secondary:hover {
+  background-color: #ff2e33;
+  transform: translateY(-2px);
+}
+
+
 </style>
-    
-    <link rel="icon" type="image/png" href="assets/photos/shell_logo.png">
+
+  <link rel="icon" type="image/png" href="assets/photos/shell_logo.png">
   <link rel="apple-touch-icon" href="assets/photos/shell_logo.png">
   <link rel="manifest" href="manifest.json">
 </head>
@@ -1161,6 +1228,7 @@
                     <li><a href="#services">خدماتنا</a></li>
                     <li><a href="#products">المنتجات</a></li>
                     <li><a href="#contact">تواصل معنا</a></li>
+                    <li><a href="#app">تطبيقنا</a></li>
                 </ul>
             </nav>
     <div class="header-content">
@@ -1548,7 +1616,7 @@
                 <div class="discount-badge">0%</div>
                 <img src="assets/photos/extracted_15.png" alt="Helix HX3" class="product-image">
                 <h3>Shell Advance 4T 1L</h3>
-                <p class="subtitle">تكنولوجيا شيل المتقدمة - لحماية عمر المحرك وطوله</p>
+                <p class="subtitle">تكنولوجيا شل المتقدمة - لحماية عمر المحرك وطوله</p>
 
                 <div class="price-section">
                   <div class="old-price">السعر قبل: 470 ج.م</div>
@@ -1689,6 +1757,14 @@
     </a>
 </div>
     </section>
+
+    <section id="app">
+  <h3>تطبيقنا</h3>
+  <p>حمّل تطبيق مركز شل هيليكس مباشرة على هاتفك لمتابعة خدماتنا وعروضنا</p>
+  <div class="app-links">
+    <a href="auto-oil.apk" download class="btn btn-primary">📱 تحميل التطبيق مباشرة (Android)</a>
+  </div>
+</section>
 
     <!-- Payment Methods Section -->
     <section class="payment-section">
