@@ -1762,10 +1762,10 @@
   <h3>تطبيقنا</h3>
   <p>حمّل تطبيق مركز شل هيليكس مباشرة على هاتفك لمتابعة خدماتنا وعروضنا</p>
   <div class="app-links">
-    <a href="auto-oil.apk" download class="btn btn-primary">📱 تحميل التطبيق مباشرة (Android)</a>
+    <a href="auto-oil.apk" id="installAppBtn" class="btn btn-primary">📱 تحميل التطبيق مباشرة</a>
   </div>
 </section>
-
+        
     <!-- Payment Methods Section -->
     <section class="payment-section">
         <h3>طرق الدفع المتاحة</h3>
@@ -1892,5 +1892,41 @@
         })();
     </script>
 
+<script>
+  // تسجيل الـ Service Worker عشان نافذة التثبيت تشتغل
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installAppBtn');
+
+  // التقاط حدث التثبيت الرسمي من المتصفح
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  installBtn.addEventListener('click', async (e) => {
+    // 1. لو المتصفح بيدعم التثبيت المباشر (Chrome / Edge على أندرويد أو كمبيوتر)
+    if (deferredPrompt) {
+      e.preventDefault();
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      return;
+    }
+
+    // 2. لو الزبون فاتح من آيفون (iOS)
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIOS) {
+      e.preventDefault();
+      alert('لتثبيت التطبيق على iPhone:\n1. اضغط على علامة المشاركة (⬆️) بالأسفل.\n2. اختر "إضافة إلى الصفحة الرئيسية" (Add to Home Screen).');
+      return;
+    }
+
+    // 3. لو المتصفح قديم أو ما طلعش نافذة التثبيت، هينزّل ملف auto-oil.apk كبديل تلقائي!
+  });
+</script>
 </body>
 </html>  
