@@ -1,0 +1,9 @@
+{
+  "appId": "com.autooilservice.shellhelix",
+  "appName": "Auto Oil Service",
+  "webDir": "app/www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

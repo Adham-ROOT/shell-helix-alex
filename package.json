@@ -1,0 +1,27 @@
+{
+  "name": "auto-oil-service-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto Oil Service cross-platform application",
+  "main": "electron-main.js",
+  "scripts": {
+    "sync": "node scripts/sync-app-assets.js",
+    "icons": "node scripts/create-app-icons.js",
+    "desktop": "npm run sync && electron .",
+    "dist:win": "npm run icons && npm run sync && electron-packager . \"Auto Oil Service\" --platform=win32 --arch=x64 --out=dist-desktop --overwrite --asar --icon=assets/photos/app_icon.ico",
+    "dist:linux": "npm run icons && npm run sync && electron-packager . \"Auto Oil Service\" --platform=linux --arch=x64 --out=dist-desktop --overwrite --asar --icon=assets/photos/app_icon.png",
+    "android:add": "npm run sync && cap add android",
+    "android:sync": "npm run sync && cap sync android",
+    "android:open": "npm run android:sync && cap open android",
+    "android:build": "npm run icons && npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "android:package": "npm run android:build && node scripts/copy-mobile-artifact.js"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2",
+    "sharp": "^0.35.6"
+  }
+}

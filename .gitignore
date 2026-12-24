@@ -1,0 +1,5 @@
+node_modules/
+app/www/
+dist-desktop/
+android/.gradle/
+android/local.properties
